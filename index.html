@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diana Shults Dance Theatre</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .absolute { position: absolute; }
+        .hidden { display: none; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .flex-col { flex-direction: column; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+        .gap-12 { gap: 3rem; }
+        .text-center { text-align: center; }
+        .uppercase { text-transform: uppercase; }
+        .rounded-full { border-radius: 9999px; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+        .duration-300 { transition-duration: 300ms; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            font-size: 0.875rem;
+        }
+        
+        .header-container {
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        @media (max-width: 1439px) {
+            .header-container {
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 1279px) {
+            .header {
+                font-size: 0.7rem;
+            }
+        }
+
+        .logo-medium {
+            border-radius: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            opacity: 0;
+            transform: translateY(-1rem);
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+
+        @media (min-width: 1280px) {
+            .logo-medium {
+                min-width: 220px;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            .logo-medium {
+                min-width: 260px;
+            }
+        }
+
+        .logo-medium.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .logo-medium img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+
+        @media (min-width: 1280px) {
+            .logo-medium img {
+                height: 50px;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            .logo-medium img {
+                height: 55px;
+            }
+        }
+
+        .nav {
+            display: none;
+            gap: 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            .nav { 
+                display: flex;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .nav {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            .nav {
+                gap: 2rem;
+            }
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 0.025em;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        @media (min-width: 1280px) {
+            .nav-link {
+                font-size: 0.875rem;
+            }
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .lang-switcher {
+            display: flex;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            padding: 0.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-btn {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: 9999px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #1f2937;
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: white;
+        }
+
+        .login-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1f2937;
+            padding: 0.625rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .login-btn { display: block; }
+        }
+
+        .login-btn:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Gradient Sections */
+        .gradient-1 {
+            position: relative;
+            width: 100%;
+            height: 150vh;
+            background: linear-gradient(135deg, #E5537D 0%, #DEB7C7 50%, #5BA3E8 100%);
+        }
+
+        .gradient-2 {
+            position: relative;
+            width: 100%;
+            height: 150vh;
+            background: linear-gradient(225deg, #5BA3E8 0%, #DEB7C7 50%, #E5537D 100%);
+        }
+
+        /* Logo Section */
+        .logo-section {
+            padding-top: 5vh;
+            padding-bottom: 2vh;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 1920px) {
+            .logo-section {
+                padding-top: 6vh;
+                padding-bottom: 2.5vh;
+            }
+        }
+
+        .logo-container {
+            max-width: 1400px;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .logo-placeholder {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        @media (min-width: 1920px) {
+            .hero-section {
+                height: 72vh;
+            }
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        /* Dark overlay for text readability */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.3) 0%,
+                rgba(0, 0, 0, 0.4) 50%,
+                rgba(0, 0, 0, 0.5) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+            margin: 0 auto;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        @media (min-width: 1280px) {
+            .hero-content {
+                max-width: 80rem;
+                padding: 1.5rem;
+            }
+        }
+
+        .hero-title {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-main {
+            font-size: clamp(2rem, 5vw, 8rem);
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.15em;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+
+        .title-sub {
+            font-size: clamp(1.75rem, 4vw, 6rem);
+            font-weight: 300;
+            letter-spacing: 0.025em;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 1279px) {
+            .title-main {
+                font-size: clamp(1.5rem, 4vw, 3rem);
+                margin-bottom: 0.25rem;
+            }
+            .title-sub {
+                font-size: clamp(1.25rem, 3vw, 2.5rem);
+            }
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        @media (min-width: 1280px) {
+            .divider {
+                margin: 1.5rem 0;
+            }
+        }
+
+        @media (min-width: 1920px) {
+            .divider {
+                margin: 2.5rem 0;
+            }
+        }
+
+        .divider-line {
+            height: 1px;
+            width: 3rem;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
+        }
+
+        @media (min-width: 1280px) {
+            .divider-line {
+                width: 6rem;
+            }
+        }
+
+        .divider-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            margin: 0 1rem;
+        }
+
+        @media (min-width: 1280px) {
+            .divider-dot {
+                width: 0.625rem;
+                height: 0.625rem;
+                margin: 0 1.5rem;
+            }
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(1rem, 2vw, 2.25rem);
+            font-weight: 300;
+            letter-spacing: 0.025em;
+        }
+
+        /* Second Screen */
+        .second-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            padding: 5rem 1.5rem;
+        }
+
+        .content-card {
+            max-width: 56rem;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 4px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 1rem;
+            padding: 3rem;
+        }
+
+        .card-title {
+            color: white;
+            font-size: 1.875rem;
+            text-align: center;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-text {
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .scroll-indicator.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scroll-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-weight: 300;
+            margin-bottom: 0.75rem;
+        }
+
+        .scroll-mouse {
+            width: 1.5rem;
+            height: 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 9999px;
+            display: flex;
+            justify-content: center;
+            padding-top: 0.5rem;
+        }
+
+        .scroll-wheel {
+            width: 0.25rem;
+            height: 0.75rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 9999px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(0.5rem); }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function HeroScrolling() {
+          const [language, setLanguage] = useState('RU');
+          const [scrolled, setScrolled] = useState(false);
+          const [scrollY, setScrollY] = useState(0);
+          const [isAtBottom, setIsAtBottom] = useState(false);
+
+          useEffect(() => {
+            const handleScroll = () => {
+              const currentScrollY = window.scrollY;
+              setScrollY(currentScrollY);
+              setScrolled(currentScrollY > 300);
+              
+              const windowHeight = window.innerHeight;
+              const documentHeight = document.documentElement.scrollHeight;
+              const scrolledToBottom = currentScrollY + windowHeight >= documentHeight - 50;
+              setIsAtBottom(scrolledToBottom);
+            };
+            
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+            return () => window.removeEventListener('scroll', handleScroll);
+          }, []);
+
+          useEffect(() => {
+            const video = document.querySelector('.hero-video');
+            if (!video) return;
+
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach(entry => {
+                  if (entry.intersectionRatio < 0.75) {
+                    video.pause();
+                  } else {
+                    video.play().catch(() => {});
+                  }
+                });
+              },
+              { threshold: 0.75 }
+            );
+
+            observer.observe(video);
+            return () => observer.disconnect();
+          }, []);
+          
+          const content = {
+            RU: {
+              nav: ['Главная', 'О нас', 'Группы', 'Расписание', 'Галерея', 'Контакты'],
+              cta: 'Войти',
+              title1: 'ТЕАТР ТАНЦА',
+              title2: 'Дианы Шульц',
+              tagline: 'Где движение становится искусством',
+              scroll: 'Листайте вниз'
+            },
+            SR: {
+              nav: ['Početna', 'O nama', 'Grupe', 'Raspored', 'Galerija', 'Kontakt'],
+              cta: 'Prijavi se',
+              title1: 'POZORIŠTE PLESA',
+              title2: 'Diana Shults',
+              tagline: 'Gde pokret postaje umetnost',
+              scroll: 'Skrolujte dole'
+            },
+            EN: {
+              nav: ['Home', 'About', 'Classes', 'Schedule', 'Gallery', 'Contacts'],
+              cta: 'Log In',
+              title1: 'DANCE THEATRE',
+              title2: 'Diana Shults',
+              tagline: 'Where movement becomes art',
+              scroll: 'Scroll down'
+            }
+          };
+
+          const t = content[language];
+
+          return (
+            <div className="relative">
+              {/* Header */}
+              <header className="header">
+                <div className="header-container">
+                  <div className={`logo-medium ${scrolled ? 'visible' : ''}`}>
+                    <img 
+                      src="images/logo-medium-no-bg.webp" 
+                      alt="Diana Shults"
+                    />
+                  </div>
+
+                  <nav className="nav">
+                    {t.nav.map((item, i) => (
+                      <a key={i} href="#" className="nav-link">{item}</a>
+                    ))}
+                  </nav>
+
+                  <div className="flex items-center gap-4">
+                    <div className="lang-switcher">
+                      {['SR', 'RU', 'EN'].map(lang => (
+                        <button
+                          key={lang}
+                          onClick={() => setLanguage(lang)}
+                          className={`lang-btn ${language === lang ? 'active' : ''}`}
+                        >
+                          {lang}
+                        </button>
+                      ))}
+                    </div>
+                    <button className="login-btn">{t.cta}</button>
+                  </div>
+                </div>
+              </header>
+
+              {/* First Gradient */}
+              <div className="gradient-1">
+                <div className="logo-section">
+                  <div className="logo-container">
+                    <div className="logo-placeholder">
+                      <img 
+                        src="images/logo-wide-no-bg.webp" 
+                        alt="Diana Shults Dance Theatre"
+                        style={{
+                          width: '100%',
+                          height: 'auto',
+                          display: 'block',
+                          margin: '0 auto'
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hero-section">
+                  <video 
+                    className="hero-video"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    poster="images/hero-poster.jpg"
+                  >
+                    <source src="images/hero-video.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+
+                  <div className="hero-content">
+                    <div className="hero-title" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                      <div className="title-main">{t.title1}</div>
+                      <div className="title-sub">{t.title2}</div>
+                    </div>
+
+                    <div className="divider">
+                      <div className="divider-line" />
+                      <div className="divider-dot" />
+                      <div className="divider-line" />
+                    </div>
+
+                    <p className="tagline" style={{ fontFamily: 'Cormorant Garamond, serif' }}>{t.tagline}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Second Gradient */}
+              <div className="gradient-2">
+                <div className="second-screen">
+                  <div className="content-card">
+                    <p className="card-title" style={{ fontFamily: 'Cormorant Garamond, serif' }}>Второй экран</p>
+                    <div className="card-text" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                      <p style={{ fontSize: '1.125rem', marginBottom: '1.5rem' }}>Second gradient pattern starts here</p>
+                      <p style={{ fontSize: '0.875rem', marginBottom: '0.5rem' }}>Blue → Light → Pink (225deg - diagonal mirror)</p>
+                      <p style={{ fontSize: '0.875rem', marginBottom: '0.5rem' }}>Height: 150vh - 300vh</p>
+                      <p style={{ fontSize: '0.875rem', fontWeight: 'bold' }}>Diagonal mirror of first pattern</p>
+                      <p style={{ fontSize: '0.875rem', marginTop: '1.5rem' }}>Scroll: {Math.round(scrollY)}px</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Scroll Indicator */}
+              <div className={`scroll-indicator ${isAtBottom ? 'hidden' : ''}`}>
+                <div className="flex flex-col items-center gap-3">
+                  <p className="scroll-text" style={{ fontFamily: 'Montserrat, sans-serif' }}>{t.scroll}</p>
+                  <div className="scroll-mouse">
+                    <div className="scroll-wheel" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        }
+
+        ReactDOM.render(<HeroScrolling />, document.getElementById('root'));
+    </script>
+</body>
+</html>
